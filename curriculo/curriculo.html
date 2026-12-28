@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jorge Lopes — Currículo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --text: #16161D; --muted: #55556A; --line: #E4E4EC;
+    --accent: #7C3AED; --accent-soft: #F3EEFF;
+  }
+  html, body { width: 210mm; }
+  body {
+    font-family: 'Geist', system-ui, sans-serif; color: var(--text);
+    font-size: 9.6pt; line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 16mm 17mm 14mm; display: flex; flex-direction: column; gap: 6mm; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+  a { color: inherit; text-decoration: none; }
+
+  header { border-bottom: 1px solid var(--line); padding-bottom: 5mm; }
+  h1 { font-size: 25pt; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .role { font-size: 12pt; color: var(--accent); font-weight: 500; margin-top: 1.5mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; margin-top: 3.5mm; font-size: 8.6pt; color: var(--muted); }
+
+  section h2 {
+    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 8.4pt; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2.5mm;
+  }
+  .summary { color: var(--muted); font-size: 9.8pt; }
+
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .job-title { font-size: 11pt; font-weight: 600; }
+  .job-company { color: var(--accent); font-weight: 500; }
+  .date { font-size: 8.4pt; color: var(--muted); }
+  ul { list-style: none; margin-top: 2mm; }
+  li { padding-left: 4.5mm; text-indent: -4.5mm; color: var(--muted); margin-bottom: 1.2mm; }
+  li::before { content: '→'; display: inline-block; width: 4.5mm; text-indent: 0; color: var(--accent); font-family: 'Geist Mono', monospace; font-size: 8.4pt; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .skill-row { display: grid; grid-template-columns: 27mm 1fr; gap: 3mm; margin-bottom: 2mm; align-items: start; }
+  .skill-row b { font-weight: 500; font-size: 9pt; padding-top: 0.6mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .tag { font-family: 'Geist Mono', monospace; font-size: 7.8pt; background: var(--accent-soft); color: #5B21B6; padding: 0.6mm 2.2mm; border-radius: 99px; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 6mm; }
+  .proj-name { font-weight: 600; font-size: 9.8pt; }
+  .proj-desc { color: var(--muted); font-size: 9pt; }
+  .proj-meta { font-size: 7.8pt; color: var(--accent); margin-top: 0.6mm; }
+
+  .edu-item { margin-bottom: 2mm; }
+  .edu-item b { font-weight: 600; display: block; }
+  .edu-item span { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Jorge Lopes</h1>
+    <div class="role">Desenvolvedor Front-end</div>
+    <div class="contact mono">
+      <span>Rio Grande do Norte, Brasil</span>
+      <a href="mailto:jorgelopeslopes@outlook.com">jorgelopeslopes@outlook.com</a>
+      <a href="https://www.linkedin.com/in/jorge-lopes-19520b186/">linkedin.com/in/jorge-lopes-19520b186</a>
+      <a href="https://github.com/lopesjorge">github.com/lopesjorge</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Resumo</h2>
+    <p class="summary">
+      Desenvolvedor front-end com mais de 4 anos de experiência profissional na criação de sites, lojas virtuais
+      e aplicações web com React, Vue.js, TypeScript, Astro e Tailwind CSS. Bacharel em Tecnologia da Informação
+      e em Engenharia de Software pela UFERSA. Experiência com WordPress e Shopify, em integrar o front-end a CMS headless
+      (Directus) e a back-ends em Django, em transformar layouts do Figma em componentes reutilizáveis e em dar suporte técnico
+      ao time de desenvolvimento.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experiência</h2>
+    <div class="job-head">
+      <div><span class="job-title">Desenvolvedor Front-end</span> · <span class="job-company">Novadata</span></div>
+      <span class="date mono">ago 2022 — atual</span>
+    </div>
+    <ul>
+      <li>Desenvolvimento de sites e aplicações web responsivas com React, Vue.js, TypeScript, Astro e Tailwind CSS.</li>
+      <li>Integração do front-end com CMS headless (Directus) e back-ends em Django.</li>
+      <li>Criação e customização de sites em WordPress e de lojas virtuais na Shopify.</li>
+      <li>Conversão de layouts do Figma em componentes reutilizáveis e acessíveis.</li>
+      <li>Suporte técnico ao time de desenvolvimento, ajudando a investigar problemas e destravar entregas quando necessário.</li>
+      <li>Versionamento com Git e rotina de trabalho em ambiente Linux.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Habilidades</h2>
+    <div class="skill-row"><b>Front-end</b><div class="tags">
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Sass</span><span class="tag">Tailwind CSS</span>
+      <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vue.js</span><span class="tag">Astro</span>
+    </div></div>
+    <div class="skill-row"><b>Back-end e CMS</b><div class="tags">
+      <span class="tag">Django</span><span class="tag">Directus</span><span class="tag">WordPress</span><span class="tag">Shopify</span>
+    </div></div>
+    <div class="skill-row"><b>Ferramentas</b><div class="tags">
+      <span class="tag">Figma</span><span class="tag">Git</span><span class="tag">Linux</span>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Projetos pessoais</h2>
+    <div class="projects">
+      <div>
+        <div class="proj-name">Chronos Pomodoro</div>
+        <div class="proj-desc">Timer Pomodoro com ciclos de foco e descanso.</div>
+        <div class="proj-meta mono">React · TypeScript · Vite</div>
+      </div>
+      <div>
+        <div class="proj-name">Loja Shopify</div>
+        <div class="proj-desc">Tema de e-commerce com seções e templates personalizados.</div>
+        <div class="proj-meta mono">Shopify · Liquid · JavaScript</div>
+      </div>
+      <div>
+        <div class="proj-name">Projeto Receitas</div>
+        <div class="proj-desc">Aplicação web de receitas com área de autores e testes automatizados.</div>
+        <div class="proj-meta mono">Django · Python · Pytest</div>
+      </div>
+      <div>
+        <div class="proj-name">Busca de Usuários GitHub</div>
+        <div class="proj-desc">Consulta de perfis pela API pública do GitHub, com rotas e estado global.</div>
+        <div class="proj-meta mono">Vue.js · Vuex · GitHub API</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Formação</h2>
+      <div class="edu-item"><b>Bacharelado em Engenharia de Software</b><span>UFERSA · Concluído em 2022</span></div>
+      <div class="edu-item"><b>Bacharelado em Tecnologia da Informação</b><span>UFERSA · Concluído em 2021</span></div>
+    </section>
+    <section>
+      <h2>Idiomas</h2>
+      <div class="edu-item"><b>Português</b><span>Nativo</span></div>
+      <div class="edu-item"><b>Inglês</b><span>Básico</span></div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>

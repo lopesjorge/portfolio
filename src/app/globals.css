@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens de cor — os mesmos da coleção "Tokens" no Figma.
+   Viram classes do Tailwind: bg-bg, bg-surface, text-muted, border-border... */
+@theme {
+  --color-bg: #0a0a0f;
+  --color-surface: #12121a;
+  --color-surface-2: #1b1b26;
+  --color-border: #2a2a3a;
+  --color-text: #ededf3;
+  --color-muted: #9b9bb0;
+  --color-accent: #8b5cf6;
+  /* Variação mais escura do roxo para fundo de botão: garante contraste
+     de leitura (WCAG AA) com texto branco. */
+  --color-accent-strong: #7c3aed;
+  /* Variação mais clara do roxo para texto pequeno sobre fundo escuro. */
+  --color-accent-text: #a78bfa;
+  --color-accent-soft: #1f1733;
+  --color-accent-2: #22d3ee;
 }
 
+/* Fontes carregadas pelo next/font no layout.tsx */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+::selection {
+  background: var(--color-accent-strong);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

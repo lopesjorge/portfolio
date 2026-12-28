@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Jorge Lopes
 
-## Getting Started
+Site pessoal de portfólio feito com **Next.js 16**, **Tailwind CSS 4** e TypeScript, exportado como site estático e hospedado no **Netlify**.
 
-First, run the development server:
+## Rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editar o conteúdo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Textos, projetos, experiência e skills ficam em [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-## Learn More
+## Publicar
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build   # gera o site em out/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O passo a passo completo do deploy está em [GUIA-DEPLOY-NETLIFY.md](GUIA-DEPLOY-NETLIFY.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pastas fora do site
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `assets/`: foto original e recorte usados no design
+- `curriculo/`: fonte HTML do currículo. Depois de alterar, gere o PDF de novo e copie para `public/`.
