@@ -9,7 +9,7 @@ type ButtonLinkProps = ComponentProps<"a"> & {
 
 export function ButtonLink({ variant = "primary", className = "", ...props }: ButtonLinkProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-[10px] px-[22px] py-[13px] text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    "inline-flex items-center justify-center gap-2 rounded-[10px] px-[22px] py-[13px] text-body-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
   const variants = {
     primary: "bg-accent-strong text-white hover:bg-accent",
     secondary: "border border-border text-text hover:border-muted hover:bg-surface-2",
@@ -27,10 +27,10 @@ export function Tag({ children }: { children: ReactNode }) {
 
 export function SectionHeader({ kicker, title, subtitle }: { kicker: string; title: string; subtitle?: string }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div data-anim="reveal" className="flex flex-col gap-3">
       <p className="font-mono text-sm text-accent-2">{kicker}</p>
-      <h2 className="text-3xl font-semibold tracking-tight md:text-[40px]">{title}</h2>
-      {subtitle && <p className="max-w-[640px] text-[17px] leading-relaxed text-muted">{subtitle}</p>}
+      <h2 className="text-3xl font-semibold tracking-tight md:text-section">{title}</h2>
+      {subtitle && <p className="max-w-[640px] text-lead leading-relaxed text-muted">{subtitle}</p>}
     </div>
   );
 }

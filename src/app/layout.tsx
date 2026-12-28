@@ -26,7 +26,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    // data-scroll-behavior="smooth": mantém o scroll suave nos links âncora (#projetos...)
+    // e deixa o Next.js usar scroll instantâneo ao trocar de página.
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      // O script abaixo adiciona a classe "js" antes do React carregar;
+      // isso avisa o React que a diferença na classe é esperada.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marca que o JavaScript está ativo. Roda antes de a página aparecer,
+            para o CSS esconder os itens do Hero só quando a animação vai rodar. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen bg-bg font-sans text-text">{children}</body>
     </html>
   );

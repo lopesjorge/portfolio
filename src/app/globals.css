@@ -17,6 +17,20 @@
   --color-accent-text: #a78bfa;
   --color-accent-soft: #1f1733;
   --color-accent-2: #22d3ee;
+
+  /* Escala de fontes em rem (1rem = 16px por padrão do navegador).
+     Usar rem respeita o tamanho de fonte que a pessoa configurou no
+     navegador — importante para acessibilidade.
+     Viram classes do Tailwind: text-caption, text-body-sm, text-display... */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-body-sm: 0.9375rem; /* 15px */
+  --text-lead: 1.0625rem; /* 17px */
+  --text-lead-lg: 1.1875rem; /* 19px */
+  --text-title-sm: 1.375rem; /* 22px */
+  --text-stat: 2rem; /* 32px */
+  --text-section: 2.5rem; /* 40px */
+  --text-contact: 2.75rem; /* 44px */
+  --text-display: 3.75rem; /* 60px */
 }
 
 /* Fontes carregadas pelo next/font no layout.tsx */
@@ -43,5 +57,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Animações (ver src/components/animations.tsx).
+   Os itens do Hero começam escondidos para não "piscarem" antes da animação.
+   Só vale quando o JavaScript está ativo (classe .js, adicionada no layout) e a
+   pessoa não pediu para reduzir movimento — senão o conteúdo aparece normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-anim^="hero"] {
+    visibility: hidden;
   }
 }

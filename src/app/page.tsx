@@ -1,3 +1,4 @@
+import { Animations } from "@/components/animations";
 import { About, Contact, Experience, Footer, Hero, Nav, Projects } from "@/components/sections";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Animations />
     </>
   );
 }
