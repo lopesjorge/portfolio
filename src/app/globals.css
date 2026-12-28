@@ -39,6 +39,24 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Classe `container`: centraliza o conteúdo e dá respiro lateral.
+   - Padding lateral: 1.5rem (24px) no mobile e 2.5rem (40px) no desktop (lg).
+   - Área de conteúdo de até 70rem (1120px, igual ao Figma). O max-width soma
+     o padding dos dois lados (70rem + 2 × 2.5rem = 75rem), porque o Tailwind
+     usa box-sizing: border-box (o padding fica DENTRO da largura).
+   Para mudar a largura do site inteiro, altere só aqui.
+   Uso: <section class="py-20"><div class="container flex gap-8">...</div></section> */
+@utility container {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @variant lg {
+    padding-inline: 2.5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: dark;

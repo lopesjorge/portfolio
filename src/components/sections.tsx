@@ -2,13 +2,14 @@ import Image from "next/image";
 import { experience, navLinks, profile, projects, skillGroups, stats, type Project } from "@/data/portfolio";
 import { ButtonLink, CodeIcon, SectionHeader, Tag, external } from "./ui";
 
-// Largura do conteúdo: 1120px centralizado (igual ao Figma: 1440 - 2 × 160).
-const container = "mx-auto w-full max-w-[1120px] px-6 md:px-8 xl:px-0";
+// Padrão de todas as seções: a <section> cuida do fundo e do espaçamento
+// vertical; o <div className="container"> de dentro cuida da largura e do alinhamento.
 
 export function Nav() {
   return (
     <header data-anim="nav" className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
-      <nav aria-label="Principal" className={`${container} flex items-center justify-between py-5`}>
+      <nav aria-label="Principal">
+        <div className="container flex items-center justify-between py-5">
         <a href="#inicio" className="font-mono text-lg font-medium">
           jorge<span className="text-accent">.dev</span>
         </a>
@@ -26,6 +27,7 @@ export function Nav() {
             Currículo
           </ButtonLink>
         </div>
+        </div>
       </nav>
     </header>
   );
@@ -33,7 +35,8 @@ export function Nav() {
 
 export function Hero() {
   return (
-    <section id="inicio" className={`${container} flex flex-col items-center gap-16 py-20 md:py-28 lg:flex-row lg:gap-20`}>
+    <section id="inicio" className="py-20 md:py-28">
+      <div className="container flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
       <div className="flex flex-1 flex-col gap-7">
         <p
           data-anim="hero"
@@ -43,9 +46,7 @@ export function Hero() {
           {profile.role} · {profile.location}
         </p>
         <h1 data-anim="hero-title" className="text-4xl leading-[1.1] font-semibold tracking-tight md:text-display">
-          {/* Uma string só: com o nome separado em outro trecho de texto, o SplitText
-              podia quebrar a linha entre "Lopes" e o ponto final. */}
-          {`Olá, sou ${profile.name}. Crio interfaces web rápidas, acessíveis e bem construídas.`}
+          Interfaces web rápidas e acessíveis.
         </h1>
         <p data-anim="hero" className="max-w-[620px] text-lg leading-relaxed text-muted md:text-lead-lg">
           Há mais de 4 anos transformo layouts em produtos reais com React, Vue.js, TypeScript, Astro e Tailwind,
@@ -87,13 +88,15 @@ export function Hero() {
           aria-hidden="true"
         />
       </div>
+      </div>
     </section>
   );
 }
 
 export function About() {
   return (
-    <section id="sobre" className={`${container} flex scroll-mt-20 flex-col gap-10 py-20 md:py-28 lg:flex-row lg:gap-20`}>
+    <section id="sobre" className="scroll-mt-20 py-20 md:py-28">
+      <div className="container flex flex-col gap-10 lg:flex-row lg:gap-20">
       <div data-anim="reveal" className="flex flex-col gap-3 lg:w-[360px] lg:shrink-0">
         <p className="font-mono text-sm text-accent-2">{"// sobre mim"}</p>
         <h2 className="text-3xl leading-[1.15] font-semibold tracking-tight md:text-section">
@@ -110,6 +113,7 @@ export function About() {
           Gosto de componentes reutilizáveis, performance e acessibilidade. Trabalho bem com CMS headless e back-ends
           em Django, o que me permite entregar o front-end integrado de ponta a ponta.
         </p>
+      </div>
       </div>
     </section>
   );
@@ -147,7 +151,7 @@ function ProjectCard({ project }: { project: Project }) {
 export function Projects() {
   return (
     <section id="projetos" className="scroll-mt-20 bg-surface py-20 md:py-28">
-      <div className={`${container} flex flex-col gap-12`}>
+      <div className="container flex flex-col gap-12">
         <SectionHeader
           kicker="// projetos"
           title="Projetos em destaque"
@@ -170,7 +174,8 @@ export function Projects() {
 
 export function Experience() {
   return (
-    <section id="experiencia" className={`${container} flex scroll-mt-20 flex-col gap-12 py-20 md:py-28`}>
+    <section id="experiencia" className="scroll-mt-20 py-20 md:py-28">
+      <div className="container flex flex-col gap-12">
       <SectionHeader kicker="// experiência" title="Experiência e habilidades" />
       <div className="flex flex-col gap-12 lg:flex-row">
         <article data-anim="reveal" className="flex flex-1 flex-col gap-5 rounded-2xl border border-border bg-surface p-8">
@@ -208,13 +213,15 @@ export function Experience() {
           ))}
         </div>
       </div>
+      </div>
     </section>
   );
 }
 
 export function Contact() {
   return (
-    <section id="contato" className={`${container} scroll-mt-20 pt-20 md:pt-28`}>
+    <section id="contato" className="scroll-mt-20 pt-20 md:pt-28">
+      <div className="container">
       <div data-anim="reveal" className="flex flex-col items-center gap-5 rounded-3xl border border-border bg-accent-soft px-6 py-16 text-center md:px-12 md:py-[72px]">
         <p className="font-mono text-sm text-accent-2">{"// contato"}</p>
         <h2 className="text-3xl font-semibold tracking-tight md:text-contact">Vamos construir algo juntos?</h2>
@@ -229,15 +236,18 @@ export function Contact() {
           </ButtonLink>
         </div>
       </div>
+      </div>
     </section>
   );
 }
 
 export function Footer() {
   return (
-    <footer className={`${container} flex flex-wrap justify-between gap-2 py-10 text-sm text-muted`}>
-      <p>© 2027 {profile.name}</p>
-      <p className="font-mono text-caption">Feito com Next.js + Tailwind</p>
+    <footer className="py-10">
+      <div className="container flex flex-wrap justify-between gap-2 text-sm text-muted">
+        <p>© 2027 {profile.name}</p>
+        <p className="font-mono text-caption">Feito com Next.js + Tailwind</p>
+      </div>
     </footer>
   );
 }
